@@ -1,0 +1,135 @@
+log:
+  # 日志文件名
+  log_filename: "landsat8.log"
+  # 是否启用日志记录
+  enable_logging: true
+  # 日志级别
+  log_level: "info"
+
+  # Register from https://ers.cr.usgs.gov/register/
+  # 完成注册后，你必须申请M2M API权限 https://m2m.cr.usgs.gov/api/docs/json/
+download_module:
+  # 用户名
+  username: "MrYesterday"
+  # 密码
+  password: "NotARealPassword"
+  # 下载路径
+  download_path: "./landsat8"
+  # 下载最大工作线程数
+  download_max_worker: 1
+  # 代理配置
+  proxies: null
+  # e.g.
+  #  proxies:
+  #    http: 'https://localhost:7897'
+  #    https: 'https://localhost:7897'
+  # 是否跳过已经导入的景
+  check_filename: true
+  # 是否启用进度条
+  enable_processbar: true
+
+convert_module:
+  # 切片输入数据路径, 同一数据流下设置与下载路径相同
+  convert_input_data: "./landsat8"
+  # 切片输出数据路径
+  convert_output_data: "./landsat8_cog"
+  # 切片采样步长
+  tile_size: 256
+  # 基于下载解压场景文件为单位的处理
+  scene_based: true
+  # 最大切片工作进程数
+  convert_max_worker: 4
+
+postgresql:
+  # 数据库主机
+  db_host: "YOUR_DB_HOST"
+  # 数据库端口
+  db_port: 3306
+  # 数据库用户名
+  db_user: "YOUR_DB_USER"
+  # 数据库密码
+  db_password: "YOUR_DB_PASSWORD"
+  # 数据库名
+  db_name: "YOUR_DB_NAME"
+
+metadata_module:
+  # 元数据输入, 使用整个数据流的下载会自动生成不必设置
+  metadata_input: ''
+
+upload_module:
+  # 对象服务器类型
+  server_type: "bos"
+  # 对象服务器 主机域名
+  server_host: "bj.bcebos.com"
+  # BOS访问密钥ID
+  access_key_id: "YOUR_ACCESS_KEY_ID"
+  # BOS访问密钥
+  secret_access_key: "YOUR_SECRET_ACCESS_KEY"
+  # 上传最大工作线程数
+  upload_max_worker: 4
+
+utils:
+  # 景名正则过滤
+  filename_filter: 'LC08|LT08'
+  # 清除下载临时文件
+  clear_origin_temp_files: false
+  # 清除切片临时文件
+  clear_cog_temp_files: false
+  # 是否更新产品信息
+  is_update_product_info: false
+  # 是否使用已下载的场景，注意使用此项时，执行自动化流程的下载器将会被禁用
+  base_downloaded_scene: true
+  # 已下载的景存储父目录，请确保其下所有子目录都是已下载的景, 使用null则无效
+  base_downloaded_path: 'D:/Desktop/test/landsat'
+
+search_dataset:
+  # 目录,用于识别与给定应用程序关联的数据集
+  catalog: null
+  # 分类 ID
+  category_id: null
+  # 数据集名称
+  dataset_name: 'landsat_ot_c2_l1'
+  # 临时过滤开始日期，支持格式：YYYY-MM-DD
+  start_date:  '2020-01-01'
+  # 临时过滤结束日期，支持格式：YYYY-MM-DD
+  end_date: '2020-05-30'
+  # 空间过滤类型,输入mbr/geojson
+  spatial_filter_type: 'mbr'
+  # type为mbr有效,空间过滤边界框, 输入python列表串, 分别表示西南 东北角点 纬度经度
+  bbox:
+    - 0.5581 # 左下纬度
+    - 0.9969 # 左下经度
+    - 30.1719 # 右上纬度
+    - 106.5972 # 右上经度
+  # 数据集排序字段
+  sort_field: null
+  # 数据集排序方向
+  sort_direction: 'asc'
+
+search_scene:
+  # 景开始日期，支持格式：YYYY-MM-DD
+  start_date:  '2020-01-01'
+  # 景结束日期，支持格式：YYYY-MM-DD
+  end_date: '2020-05-30'
+  # 空间过滤类型,输入mbr/geojson
+  spatial_filter_type: 'mbr'
+  # type为mbr有效,空间过滤边界框, 输入python列表串, 分别表示西南 东北角点 纬度经度
+  bbox:
+    - 0.5581 # 左下纬度
+    - 0.9969 # 左下经度
+    - 30.1719 # 右上纬度
+    - 106.5972 # 右上经度
+  # 景云量最小值
+  cloud_min: 0
+  # 景云量最大值
+  cloud_max: 100
+  # 包含未知云量
+  unknown_cloud: true
+  # 景排序字段
+  sort_field: null
+  # 景排序方向
+  sort_direction: 'asc'
+  # 起始序号
+  starting_number: 2
+  # 最大结果数
+  max_results: 1

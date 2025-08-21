@@ -1,0 +1,23 @@
+# Base ------------------------------------------------------------------------
+Requests>=2.31.0
+pyyaml>=6.0.1
+# Downloader ------------------------------------------------------------------
+tqdm>=4.66.1
+# Converter -------------------------------------------------------------------
+GDAL>=3.1 # see https://gdal.org/download.html
+# GF ARD (pygf)-----------------------------------------------------------------------
+xmlschema>=3.3.1
+arosics>=1.10.2
+python-fmask>=0.5.10
+rasterio>=1.3.7
+# MetaDataImporter ------------------------------------------------------------
+opencv_python>=4.8.1.78
+opencv-contrib-python>=4.8.1.78
+psycopg>=3.1.12
+# RasterDataImporter ----------------------------------------------------------
+# if you want to use the raster data importer, you need to install the following package:
+# pycryptodome>=3.18 # Required by bce_python_sdk
+# bce_python_sdk>=0.9.4 # see https://cloud.baidu.com/doc/BOS/s/Vjwvyrfs3
+minio>=7.1.17
+# Utils -----------------------------------------------------------------------
+openpyxl>=3.1.2

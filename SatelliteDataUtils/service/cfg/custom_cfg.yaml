@@ -1,0 +1,50 @@
+log:
+  # 日志文件名
+  log_filename: "custom.log"
+  # 是否启用日志记录
+  enable_logging: true
+  # 日志级别
+  log_level: "info"
+
+
+convert_module:
+  # 切片输出数据路径
+  convert_output_data: "./cog/custom_cog"
+  # 切片采样步长
+  tile_size: 256
+  # 最大切片工作进程数
+  convert_max_worker: 2
+
+postgresql:
+  # 数据库主机
+  db_host: "YOUR_DB_HOST"
+  # 数据库端口
+  db_port: 6004
+  # 数据库用户名
+  db_user: "YOUR_DB_USER"
+  # 数据库密码
+  db_password: "YOUR_DB_PASSWORD"
+  # 数据库名
+  db_name: "YOUR_DB_NAME"
+
+metadata_module:
+  # 元数据输入, 使用整个数据流的下载会自动生成不必设置
+  metadata_input: ''
+
+upload_module:
+  # 对象服务器类型
+  server_type: "minio"
+  # 对象服务器 主机域名
+  server_host: "124.220.64.41:6006"
+  # BOS访问密钥ID
+  access_key_id: "YOUR_ACCESS_KEY_ID"
+  # BOS访问密钥
+  secret_access_key: "YOUR_SECRET_ACCESS_KEY"
+  # 上传最大工作线程数
+  upload_max_worker: 4
+  # 上传minio前置s3路径
+  s3_path: "data_longjiang"
+
+utils:
+  # 清除切片临时文件
+  clear_cog_temp_files: true

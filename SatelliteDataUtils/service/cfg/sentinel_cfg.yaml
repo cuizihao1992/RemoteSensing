@@ -1,0 +1,80 @@
+log:
+  # 日志文件名
+  log_filename: "sentinel2.log"
+  # 是否启用日志记录
+  enable_logging: true
+  # 日志级别
+  log_level: "info"
+
+  # Register from https://dataspace.copernicus.eu/
+download_module:
+  # 用户名
+  username: "WaterMirrorshades@protonmail.com"
+  # 密码
+  password: "7OnlyDayDream."
+  # 下载路径
+  download_path: "./origin/sentinel2"
+  # 下载最大工作线程数
+  download_max_worker: 1
+  # 代理配置
+#  proxies: null
+  # e.g.
+  proxies: null
+#    http: '127.0.0.1:7897'
+#    https: '127.0.0.1:7897'
+  # 是否跳过已经导入的景
+  check_filename: true
+  # 是否启用进度条
+  enable_processbar: true
+
+convert_module:
+  # 切片输入数据路径, 同一数据流下设置与下载路径相同
+  convert_input_data: "./origin/sentinel2"
+  # 切片输出数据路径
+  convert_output_data: "./cog/sentinel2_cog"
+  # 切片采样步长
+  tile_size: 256
+  # 基于下载解压场景文件为单位的处理，单独使用时为false
+  scene_based: true
+  # 最大切片工作进程数
+  convert_max_worker: 2
+
+postgresql:
+  # 数据库主机
+  db_host: "YOUR_DB_HOST"
+  # 数据库端口
+  db_port: 6002
+  # 数据库用户名
+  db_user: "YOUR_DB_USER"
+  # 数据库密码
+  db_password: "YOUR_DB_PASSWORD"
+  # 数据库名
+  db_name: "YOUR_DB_NAME"
+
+metadata_module:
+  # 元数据输入, 使用整个数据流的下载会自动生成不必设置
+  metadata_input: ''
+
+upload_module:
+  # 对象服务器类型
+  server_type: "minio"
+  # 对象服务器 主机域名
+  server_host: "111.37.195.102:9006"
+  # BOS访问密钥ID
+  access_key_id: "YOUR_ACCESS_KEY_ID"
+  # BOS访问密钥
+  secret_access_key: "YOUR_SECRET_ACCESS_KEY"
+  # 上传最大工作线程数
+  upload_max_worker: 2
+
+utils:
+  # 清除下载临时文件
+  clear_origin_temp_files: true
+  # 清除切片临时文件
+  clear_cog_temp_files: true
+  # 是否更新产品信息
+  is_update_product_info: false
+
+search_scene:
+  # token缓存选项 多账户使用的服务关闭
+  cache_file: false
